@@ -1,0 +1,360 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>Sky Projects — Brand Identity v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,200;0,300;0,400;0,600;0,700;0,800;1,300&amp;family=Barlow+Condensed:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#030810;
+  font-family:'Barlow',sans-serif;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:70px;
+  padding:70px 40px;
+}
+
+/* ─── SECTION LABEL ─── */
+.label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;
+  letter-spacing:6px;
+  color:#2a4a7a;
+  text-transform:uppercase;
+  align-self:flex-start;
+  margin-left:10px;
+  margin-bottom:-50px;
+}
+
+/* ─── STICKER SHELL ─── */
+.s-h{width:680px;height:272px;border-radius:14px;position:relative;overflow:hidden;}
+.s-v{width:300px;height:450px;border-radius:14px;position:relative;overflow:hidden;}
+
+/* ─── DARK BASE ─── */
+.dark{
+  background:radial-gradient(ellipse at 30% 50%, #0c1e48 0%, #07102a 55%, #030810 100%);
+  border:1px solid rgba(80,130,220,0.25);
+  box-shadow:
+    inset 0 0 80px rgba(0,40,120,0.3),
+    0 0 60px rgba(0,30,100,0.4),
+    0 2px 40px rgba(0,0,0,0.6);
+}
+
+/* inner glow border */
+.dark::before{
+  content:'';position:absolute;inset:1px;border-radius:13px;
+  border:1px solid rgba(100,160,255,0.07);pointer-events:none;z-index:1;
+}
+
+/* ─── LIGHT BASE ─── */
+.light{
+  background:radial-gradient(ellipse at 30% 50%, #f0f5ff 0%, #e8eeff 50%, #dce6ff 100%);
+  border:1px solid rgba(15,40,120,0.18);
+  box-shadow:0 4px 40px rgba(10,30,100,0.14);
+}
+
+/* ─── DRONE WATERMARK ─── */
+.drone-wrap{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  pointer-events:none;z-index:2;
+}
+.drone-wrap img{width:95%;height:95%;object-fit:contain;}
+.dark  .drone-wrap img{opacity:0.28;mix-blend-mode:screen;filter:brightness(0.5) sepia(1) hue-rotate(200deg) saturate(3);}
+.light .drone-wrap img{opacity:0.14;filter:brightness(0) saturate(1) invert(20%) sepia(80%) saturate(400%) hue-rotate(205deg);}
+
+/* ─── RADAR RINGS ─── */
+.radar{position:absolute;inset:0;pointer-events:none;z-index:3;}
+.radar svg{width:100%;height:100%;}
+
+/* ─── CORNER MARKS (dark only) ─── */
+.corners{position:absolute;inset:0;pointer-events:none;z-index:4;}
+.corners svg{width:100%;height:100%;}
+
+/* ─── CONTENT ─── */
+.content-h{
+  position:absolute;inset:0;z-index:10;
+  display:flex;align-items:center;padding:0 36px;gap:32px;
+}
+.content-v{
+  position:absolute;inset:0;z-index:10;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:32px 28px;gap:0;
+}
+
+/* logo */
+.logo-h img{width:130px;height:130px;object-fit:contain;display:block;flex-shrink:0;}
+.logo-v img{width:120px;height:120px;object-fit:contain;display:block;}
+.dark  .logo-h img,.dark  .logo-v img{filter:brightness(0) invert(1);}
+.light .logo-h img,.light .logo-v img{filter:none;}
+
+/* separator */
+.sep-v{width:1px;height:110px;flex-shrink:0;}
+.dark  .sep-v{background:linear-gradient(to bottom,transparent,rgba(80,140,255,0.35),transparent);}
+.light .sep-v{background:linear-gradient(to bottom,transparent,rgba(15,50,140,0.2),transparent);}
+
+/* text */
+.txt{display:flex;flex-direction:column;justify-content:center;gap:0;}
+.txt-v{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:20px;}
+
+.brand{
+  font-family:'Barlow Condensed',Eurostile Bold Extended;
+  font-weight:700;letter-spacing:4px;line-height:1;
+}
+.dark  .brand{color:#ffffff;font-size:34px;}
+.light .brand{color:#080f2a;font-size:34px;}
+
+.brand-v{
+  font-family:'Barlow Condensed',Eurostile Bold Extended;
+  font-weight:700;letter-spacing:3px;line-height:1;
+}
+.dark  .brand-v{color:#ffffff;font-size:24px;}
+.light .brand-v{color:#080f2a;font-size:24px;}
+
+.tag{
+  font-family:'Barlow Condensed',Eurostile Bold Extended;
+  font-weight:300;letter-spacing:7px;text-transform:uppercase;
+  margin-top:7px;
+}
+.dark  .tag{color:#4a8aff;font-size:12px;}
+.light .tag{color:#1a55cc;font-size:12px;}
+
+.tag-v{
+  font-family:'Barlow Condensed',Eurostile Bold Extended;
+  font-weight:300;letter-spacing:6px;text-transform:uppercase;
+  margin-top:6px;
+}
+.dark  .tag-v{color:#4a8aff;font-size:11px;}
+.light .tag-v{color:#1a55cc;font-size:11px;}
+
+.divline{height:1px;margin:12px 0;}
+.dark  .divline{background:linear-gradient(90deg,rgba(60,120,220,0.6),rgba(60,120,220,0.1));}
+.light .divline{background:linear-gradient(90deg,rgba(15,60,180,0.25),rgba(15,60,180,0.05));}
+
+.divline-v{height:1px;width:70%;margin:14px auto;}
+.dark  .divline-v{background:linear-gradient(90deg,transparent,rgba(60,120,220,0.5),transparent);}
+.light .divline-v{background:linear-gradient(90deg,transparent,rgba(15,60,180,0.2),transparent);}
+
+.sub{
+  font-family:'Barlow',sans-serif;font-weight:300;
+  letter-spacing:3px;text-transform:uppercase;
+}
+.dark  .sub{color:#6a8aaa;font-size:9px;}
+.light .sub{color:#5a7aaa;font-size:9px;}
+
+.sub-v{
+  font-family:'Barlow',sans-serif;font-weight:300;
+  letter-spacing:2px;text-transform:uppercase;
+}
+.dark  .sub-v{color:#6a8aaa;font-size:8px;}
+.light .sub-v{color:#5a7aaa;font-size:8px;}
+
+.site{
+  font-family:'Barlow',sans-serif;font-weight:300;letter-spacing:2px;
+  margin-top:18px;
+}
+.dark  .site{color:#2a4a7a;font-size:9px;}
+.light .site{color:#99aacc;font-size:9px;}
+
+/* ─── PAIR WRAPPER ─── */
+.pair{display:flex;gap:40px;align-items:flex-start;}
+
+/* ─── SIZE NOTE ─── */
+.note{
+  font-family:'Barlow Condensed',Eurostile Bold Extended;font-size:10px;
+  letter-spacing:3px;text-align:center;margin-top:10px;
+  color:#1a2a4a;text-transform:uppercase;
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════
+     HORIZONTAL — 10 × 4 cm
+════════════════════════════════ -->
+<p class="label">Horizontal — 10 × 4 cm</p>
+
+<!-- DARK H -->
+<div>
+<div class="s-h dark">
+  <div class="drone-wrap"><img src="./SKYPROJECTS-LOGO-LIGHT-copy2.png" alt=""></div>
+
+  <div class="radar">
+    <svg viewBox="0 0 680 272" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <g fill="none" stroke="#2255cc">
+        <circle cx="340" cy="136" r="22" stroke-width="0.6" opacity="0.7"></circle>
+        <circle cx="340" cy="136" r="38" stroke-width="0.55" opacity="0.62"></circle>
+        <circle cx="340" cy="136" r="56" stroke-width="0.5" opacity="0.54"></circle>
+        <circle cx="340" cy="136" r="76" stroke-width="0.5" opacity="0.45"></circle>
+        <circle cx="340" cy="136" r="98" stroke-width="0.45" opacity="0.36"></circle>
+        <circle cx="340" cy="136" r="122" stroke-width="0.4" opacity="0.27"></circle>
+        <circle cx="340" cy="136" r="148" stroke-width="0.4" opacity="0.20"></circle>
+        <circle cx="340" cy="136" r="178" stroke-width="0.35" opacity="0.13"></circle>
+        <circle cx="340" cy="136" r="210" stroke-width="0.3" opacity="0.08"></circle>
+        <circle cx="340" cy="136" r="248" stroke-width="0.3" opacity="0.05"></circle>
+        <circle cx="340" cy="136" r="290" stroke-width="0.25" opacity="0.03"></circle>
+      </g>
+    </svg>
+  </div>
+
+  <div class="corners">
+    <svg viewBox="0 0 680 272" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#3a6acc" stroke-width="1.2" fill="none" opacity="0.5">
+        <polyline points="14,38 14,14 38,14"></polyline>
+        <polyline points="642,14 666,14 666,38"></polyline>
+        <polyline points="14,234 14,258 38,258"></polyline>
+        <polyline points="642,258 666,258 666,234"></polyline>
+      </g>
+      <line x1="14" y1="136" x2="50" y2="136" stroke="#2255cc" stroke-width="0.4" opacity="0.3"></line>
+      <line x1="630" y1="136" x2="666" y2="136" stroke="#2255cc" stroke-width="0.4" opacity="0.3"></line>
+    </svg>
+  </div>
+
+  <div class="content-h">
+    <div class="logo-h"><img src="./SKYPROJECTS-LOGO-LIGHT-copy2.png" alt="Sky Projects"></div>
+    <div class="sep-v"></div>
+    <div class="txt">
+      <div class="brand" style="padding-bottom: 50px;">SKY PROJECTS</div>
+      <div class="tag" style="padding-left: 40px;padding-bottom: 40px; font-size: larger; font-weight: 900;">OWN THE SKY</div>
+      <div class="divline" style="width:340px;"></div>
+      <div class="sub">Drone Solutions &amp; Consultancy &nbsp;·&nbsp; skyprojects.ae</div>
+    </div>
+  </div>
+</div>
+<p class="note">Dark</p>
+</div>
+
+<!-- LIGHT H -->
+<div>
+<div class="s-h light">
+  <div class="drone-wrap"><img src="./SKYPROJECTS-LOGO-DARK-copy.png" alt=""></div>
+
+  <div class="radar">
+    <svg viewBox="0 0 680 272" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <g fill="none" stroke="#0d2a7a">
+        <circle cx="340" cy="136" r="22" stroke-width="0.6" opacity="0.45"></circle>
+        <circle cx="340" cy="136" r="38" stroke-width="0.55" opacity="0.38"></circle>
+        <circle cx="340" cy="136" r="56" stroke-width="0.5" opacity="0.32"></circle>
+        <circle cx="340" cy="136" r="76" stroke-width="0.5" opacity="0.27"></circle>
+        <circle cx="340" cy="136" r="98" stroke-width="0.45" opacity="0.22"></circle>
+        <circle cx="340" cy="136" r="122" stroke-width="0.4" opacity="0.17"></circle>
+        <circle cx="340" cy="136" r="148" stroke-width="0.4" opacity="0.12"></circle>
+        <circle cx="340" cy="136" r="178" stroke-width="0.35" opacity="0.08"></circle>
+        <circle cx="340" cy="136" r="210" stroke-width="0.3" opacity="0.05"></circle>
+        <circle cx="340" cy="136" r="248" stroke-width="0.3" opacity="0.03"></circle>
+        <circle cx="340" cy="136" r="290" stroke-width="0.25" opacity="0.02"></circle>
+      </g>
+    </svg>
+  </div>
+
+  <div class="content-h">
+    <div class="logo-h"><img src="./SKYPROJECTS-LOGO-DARK-copy.png" alt="Sky Projects"></div>
+    <div class="sep-v"></div>
+    <div class="txt">
+      <div class="brand">SKY PROJECTS</div>
+      <div class="tag">OWN THE SKY</div>
+      <div class="divline" style="width:340px;"></div>
+      <div class="sub">Drone Solutions &amp; Consultancy &nbsp;·&nbsp; skyprojects.ae</div>
+    </div>
+  </div>
+</div>
+<p class="note" style="color:#2a3a5a;">Light</p>
+</div>
+
+
+<!-- ════════════════════════════════
+     VERTICAL — 10 × 15 cm
+════════════════════════════════ -->
+<p class="label">Vertical — 10 × 15 cm</p>
+
+<div class="pair">
+
+<!-- DARK V -->
+<div>
+<div class="s-v dark">
+  <div class="drone-wrap"><img src="./SKYPROJECTS-LOGO-LIGHT-copy2.png" alt=""></div>
+
+  <div class="radar">
+    <svg viewBox="0 0 300 450" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <g fill="none" stroke="#2255cc">
+        <circle cx="150" cy="200" r="22" stroke-width="0.6" opacity="0.7"></circle>
+        <circle cx="150" cy="200" r="38" stroke-width="0.55" opacity="0.62"></circle>
+        <circle cx="150" cy="200" r="56" stroke-width="0.5" opacity="0.54"></circle>
+        <circle cx="150" cy="200" r="76" stroke-width="0.5" opacity="0.45"></circle>
+        <circle cx="150" cy="200" r="98" stroke-width="0.45" opacity="0.36"></circle>
+        <circle cx="150" cy="200" r="122" stroke-width="0.4" opacity="0.26"></circle>
+        <circle cx="150" cy="200" r="148" stroke-width="0.4" opacity="0.18"></circle>
+        <circle cx="150" cy="200" r="178" stroke-width="0.35" opacity="0.11"></circle>
+        <circle cx="150" cy="200" r="210" stroke-width="0.3" opacity="0.07"></circle>
+        <circle cx="150" cy="200" r="248" stroke-width="0.3" opacity="0.04"></circle>
+        <circle cx="150" cy="200" r="290" stroke-width="0.25" opacity="0.02"></circle>
+      </g>
+    </svg>
+  </div>
+
+  <div class="corners">
+    <svg viewBox="0 0 300 450" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#3a6acc" stroke-width="1.2" fill="none" opacity="0.5">
+        <polyline points="12,32 12,12 32,12"></polyline>
+        <polyline points="268,12 288,12 288,32"></polyline>
+        <polyline points="12,418 12,438 32,438"></polyline>
+        <polyline points="268,438 288,438 288,418"></polyline>
+      </g>
+    </svg>
+  </div>
+
+  <div class="content-v">
+    <div class="logo-v"><img src="./SKYPROJECTS-LOGO-LIGHT-copy2.png" alt="Sky Projects"></div>
+    <div class="txt-v">
+      <div class="brand-v">SKY PROJECTS</div>
+      <div class="tag-v">OWN THE SKY</div>
+      <div class="divline-v"></div>
+      <div class="sub-v">Drone Solutions &amp; Consultancy</div>
+      <div class="site">skyprojects.ae</div>
+    </div>
+  </div>
+</div>
+<p class="note">Dark</p>
+</div>
+
+<!-- LIGHT V -->
+<div>
+<div class="s-v light">
+  <div class="drone-wrap"><img src="./SKYPROJECTS-LOGO-LIGHT-copy2.png" alt=""></div>
+
+  <div class="radar">
+    <svg viewBox="0 0 300 450" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <g fill="none" stroke="#0d2a7a">
+        <circle cx="150" cy="200" r="22" stroke-width="0.6" opacity="0.42"></circle>
+        <circle cx="150" cy="200" r="38" stroke-width="0.55" opacity="0.36"></circle>
+        <circle cx="150" cy="200" r="56" stroke-width="0.5" opacity="0.30"></circle>
+        <circle cx="150" cy="200" r="76" stroke-width="0.5" opacity="0.25"></circle>
+        <circle cx="150" cy="200" r="98" stroke-width="0.45" opacity="0.20"></circle>
+        <circle cx="150" cy="200" r="122" stroke-width="0.4" opacity="0.15"></circle>
+        <circle cx="150" cy="200" r="148" stroke-width="0.4" opacity="0.11"></circle>
+        <circle cx="150" cy="200" r="178" stroke-width="0.35" opacity="0.07"></circle>
+        <circle cx="150" cy="200" r="210" stroke-width="0.3" opacity="0.05"></circle>
+        <circle cx="150" cy="200" r="248" stroke-width="0.3" opacity="0.03"></circle>
+        <circle cx="150" cy="200" r="290" stroke-width="0.25" opacity="0.02"></circle>
+      </g>
+    </svg>
+  </div>
+
+  <div class="content-v">
+    <div class="logo-v"><img src="./SKYPROJECTS-LOGO-DARK-copy.png" alt="Sky Projects"></div>
+    <div class="txt-v">
+      <div class="brand-v">SKY PROJECTS</div>
+      <div class="tag-v">OWN THE SKY</div>
+      <div class="divline-v"></div>
+      <div class="sub-v">Drone Solutions &amp; Consultancy</div>
+      <div class="site" style="color:#aabbdd;">skyprojects.ae</div>
+    </div>
+  </div>
+</div>
+<p class="note" style="color:#2a3a5a;">Light</p>
+</div>
+
+</div><!-- end pair -->
+
+
+
+</body></html>
